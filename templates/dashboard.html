@@ -6,9 +6,7 @@
 {% block content %}
 
 <style>
-    .dashboard-page {
-        color: #172554;
-    }
+    .dashboard-page { color: #172554; }
 
     .welcome-panel {
         background: linear-gradient(120deg, #dbeafe, #eff6ff);
@@ -22,21 +20,9 @@
         margin-bottom: 25px;
     }
 
-    .welcome-panel h2 {
-        font-weight: 800;
-        font-size: 27px;
-        margin-bottom: 8px;
-    }
-
-    .welcome-panel p {
-        color: #475569;
-        margin: 0;
-    }
-
-    .welcome-icon {
-        font-size: 42px;
-        margin-right: 18px;
-    }
+    .welcome-panel h2 { font-weight: 800; font-size: 27px; margin-bottom: 8px; }
+    .welcome-panel p { color: #475569; margin: 0; }
+    .welcome-icon { font-size: 42px; margin-right: 18px; }
 
     .stat-card {
         background: white;
@@ -53,12 +39,7 @@
         box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
     }
 
-    .stat-top {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 18px;
-    }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 
     .stat-icon {
         width: 48px;
@@ -74,6 +55,7 @@
     .green-icon { background: #dcfce7; }
     .purple-icon { background: #ede9fe; }
     .orange-icon { background: #ffedd5; }
+    .red-icon { background: #fee2e2; }
 
     .stat-label {
         color: #64748b;
@@ -84,17 +66,14 @@
     }
 
     .stat-value {
-        font-size: 26px;
+        font-size: 25px;
         font-weight: 800;
         color: #172554;
         margin-bottom: 5px;
         overflow-wrap: anywhere;
     }
 
-    .stat-note {
-        color: #94a3b8;
-        font-size: 12px;
-    }
+    .stat-note { color: #94a3b8; font-size: 12px; }
 
     .content-panel {
         background: white;
@@ -103,14 +82,10 @@
         padding: 23px;
         height: 100%;
         box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        margin-bottom: 24px;
     }
 
-    .panel-heading {
-        font-size: 19px;
-        font-weight: 800;
-        color: #172554;
-        margin-bottom: 20px;
-    }
+    .panel-heading { font-size: 19px; font-weight: 800; color: #172554; margin-bottom: 20px; }
 
     .filter-panel {
         background: white;
@@ -119,6 +94,18 @@
         padding: 22px;
         margin-bottom: 25px;
     }
+
+    .budget-panel {
+        background: white;
+        border: 1px solid #bfdbfe;
+        border-radius: 17px;
+        padding: 24px;
+        margin-bottom: 25px;
+        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .budget-progress { height: 13px; border-radius: 20px; background: #e2e8f0; overflow: hidden; }
+    .budget-progress .progress-bar { border-radius: 20px; }
 
     .expense-table th {
         background: #eff6ff;
@@ -129,11 +116,7 @@
         padding: 14px;
     }
 
-    .expense-table td {
-        padding: 15px 12px;
-        vertical-align: middle;
-        font-size: 13px;
-    }
+    .expense-table td { padding: 15px 12px; vertical-align: middle; font-size: 13px; }
 
     .category-label {
         background: #dbeafe;
@@ -145,11 +128,18 @@
         white-space: nowrap;
     }
 
-    .amount-text {
-        font-weight: 800;
+    .income-label {
+        background: #dcfce7;
+        color: #15803d;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
         white-space: nowrap;
-        color: #172554;
     }
+
+    .amount-text { font-weight: 800; white-space: nowrap; color: #172554; }
+    .income-amount { color: #15803d; }
 
     .dashboard-footer {
         text-align: center;
@@ -159,95 +149,158 @@
     }
 
     @media (max-width: 576px) {
-        .welcome-panel {
-            flex-direction: column;
-            align-items: flex-start;
-            padding: 21px;
-        }
-
-        .welcome-panel h2 {
-            font-size: 22px;
-        }
-
-        .welcome-panel .btn {
-            width: 100%;
-        }
-
-        .stat-value {
-            font-size: 23px;
-        }
-
-        .content-panel {
-            padding: 16px;
-        }
+        .welcome-panel { flex-direction: column; align-items: flex-start; padding: 21px; }
+        .welcome-panel h2 { font-size: 22px; }
+        .welcome-actions { width: 100%; display: flex; flex-direction: column; }
+        .welcome-actions .btn { width: 100%; }
+        .stat-value { font-size: 22px; }
+        .content-panel { padding: 16px; }
     }
 </style>
 
 <div class="dashboard-page">
 
-    <!-- Welcome Header -->
     <div class="welcome-panel">
         <div class="d-flex align-items-center">
             <div class="welcome-icon">📈</div>
             <div>
                 <h2>Welcome back, {{ current_user.username }}!</h2>
-                <p>Track your expenses and take control of your finances.</p>
+                <p>Track your income and expenses in one place.</p>
             </div>
         </div>
 
-        <a href="{{ url_for('expenses.add_expense') }}"
-           class="btn btn-primary px-4 py-3 fw-bold">
-            + Add Expense
-        </a>
+        <div class="welcome-actions d-flex gap-2">
+            <a href="{{ url_for('income.add_income') }}" class="btn btn-success px-3 py-3 fw-bold">+ Add Income</a>
+            <a href="{{ url_for('expenses.add_expense') }}" class="btn btn-primary px-3 py-3 fw-bold">+ Add Expense</a>
+        </div>
     </div>
 
     <!-- Summary Cards -->
     <div class="row g-3 mb-4">
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Income</span>
+                    <div class="stat-icon green-icon">💵</div>
+                </div>
+                <div class="stat-value">INR {{ "%.2f"|format(total_income) }}</div>
+                <div class="stat-note">Income for selected month</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl">
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">Total Spending</span>
                     <div class="stat-icon blue-icon">💰</div>
                 </div>
                 <div class="stat-value">INR {{ "%.2f"|format(total_spending) }}</div>
-                <div class="stat-note">For selected month and filters</div>
+                <div class="stat-note">Based on selected expense filters</div>
             </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Available Balance</span>
+                    <div class="stat-icon purple-icon">🏦</div>
+                </div>
+                <div class="stat-value">INR {{ "%.2f"|format(balance) }}</div>
+                <div class="stat-note">Monthly income minus all expenses</div>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-xl">
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">Transactions</span>
-                    <div class="stat-icon green-icon">📋</div>
+                    <div class="stat-icon orange-icon">📋</div>
                 </div>
                 <div class="stat-value">{{ expenses|length }}</div>
-                <div class="stat-note">Recorded expenses</div>
+                <div class="stat-note">Displayed expenses</div>
             </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
+        <div class="col-md-6 col-xl">
             <div class="stat-card">
                 <div class="stat-top">
                     <span class="stat-label">Categories</span>
-                    <div class="stat-icon purple-icon">📊</div>
+                    <div class="stat-icon red-icon">📊</div>
                 </div>
                 <div class="stat-value">{{ chart_labels|length }}</div>
                 <div class="stat-note">Categories with spending</div>
             </div>
         </div>
 
-        <div class="col-md-6 col-xl-3">
-            <div class="stat-card">
-                <div class="stat-top">
-                    <span class="stat-label">Selected Month</span>
-                    <div class="stat-icon orange-icon">📅</div>
-                </div>
-                <div class="stat-value">{{ selected_month }}</div>
-                <div class="stat-note">Monthly overview</div>
+    </div>
+
+    <!-- Monthly Budget -->
+    <div class="budget-panel">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <div>
+                <h5 class="panel-heading mb-1">🎯 Monthly Budget</h5>
+                <p class="text-muted small mb-0">Manage your spending limit for {{ selected_month }}.</p>
             </div>
+
+            <a href="{{ url_for('budget.manage_budget') }}" class="btn btn-primary">
+                {% if budget %}Edit Budget{% else %}+ Set Budget{% endif %}
+            </a>
         </div>
 
+        {% if budget_amount > 0 %}
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="stat-label mb-2">Monthly Budget</div>
+                    <div class="stat-value">INR {{ "%.2f"|format(budget_amount) }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-label mb-2">Spent</div>
+                    <div class="stat-value">INR {{ "%.2f"|format(total_monthly_spending) }}</div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="stat-label mb-2">
+                        {% if budget_exceeded %}Amount Over Budget{% else %}Remaining Budget{% endif %}
+                    </div>
+                    <div class="stat-value {% if budget_exceeded %}text-danger{% else %}text-success{% endif %}">
+                        INR {{ "%.2f"|format(budget_remaining|abs) }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2">
+                <span class="fw-semibold small">Budget Usage</span>
+                <span class="fw-bold small">{{ "%.1f"|format(budget_percentage) }}%</span>
+            </div>
+
+            <div class="progress budget-progress">
+                <div class="progress-bar {% if budget_exceeded %}bg-danger{% else %}bg-success{% endif %}"
+                     role="progressbar"
+                     style="width: {{ budget_percentage }}%"
+                     aria-valuenow="{{ budget_percentage }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+                </div>
+            </div>
+
+            {% if budget_exceeded %}
+                <div class="alert alert-danger mt-3 mb-0">You have exceeded your monthly budget.</div>
+            {% else %}
+                <div class="alert alert-success mt-3 mb-0">You are within your monthly budget.</div>
+            {% endif %}
+
+        {% else %}
+            <div class="text-center py-4">
+                <div style="font-size: 42px;">🎯</div>
+                <h6 class="fw-bold mt-3">No Budget Set Yet</h6>
+                <p class="text-muted mb-3">Set a monthly spending limit to monitor your expenses.</p>
+                <a href="{{ url_for('budget.manage_budget') }}" class="btn btn-primary">Set Your Monthly Budget</a>
+            </div>
+        {% endif %}
     </div>
 
     <!-- Filters -->
@@ -256,33 +309,84 @@
 
         <form method="GET" class="row g-3 align-items-end">
 
-            <div class="col-md-5">
+            <div class="col-md-3">
                 <label class="form-label fw-semibold">Select Month</label>
-                <input type="month" name="month"
-                       class="form-control"
-                       value="{{ selected_month }}">
+                <input type="month" name="month" class="form-control" value="{{ selected_month }}">
             </div>
 
-            <div class="col-md-5">
+            <div class="col-md-3">
                 <label class="form-label fw-semibold">Select Category</label>
                 <select name="category" class="form-select">
                     <option value="">All Categories</option>
                     {% for item in ["Food", "Travel", "Bills", "Entertainment", "Shopping", "Health", "Education", "Other"] %}
-                        <option value="{{ item }}"
-                            {% if selected_category == item %}selected{% endif %}>
+                        <option value="{{ item }}" {% if selected_category == item %}selected{% endif %}>
                             {{ item }}
                         </option>
                     {% endfor %}
                 </select>
             </div>
 
-            <div class="col-md-2">
-                <button type="submit" class="btn btn-dark w-100">
-                    Apply
-                </button>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Start Date</label>
+                <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">End Date</label>
+                <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-dark">Apply Filters</button>
+                <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-secondary">Clear Filters</a>
             </div>
 
         </form>
+    </div>
+
+    <!-- Income Records -->
+    <div class="content-panel">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <h5 class="panel-heading">💵 Income Records</h5>
+            <a href="{{ url_for('income.add_income') }}" class="btn btn-sm btn-success">+ Add Income</a>
+        </div>
+
+        {% if incomes %}
+        <div class="table-responsive">
+            <table class="table expense-table align-middle">
+                <thead>
+                    <tr><th>Date</th><th>Income</th><th>Source</th><th>Amount</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for income in incomes %}
+                    <tr>
+                        <td>{{ income.date.strftime("%d %b %Y") }}</td>
+                        <td>
+                            <strong>{{ income.title }}</strong>
+                            {% if income.description %}<br><small class="text-muted">{{ income.description }}</small>{% endif %}
+                        </td>
+                        <td><span class="income-label">{{ income.source }}</span></td>
+                        <td class="amount-text income-amount">INR {{ "%.2f"|format(income.amount) }}</td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a href="{{ url_for('income.edit_income', income_id=income.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                <form method="POST" action="{{ url_for('income.delete_income', income_id=income.id) }}" onsubmit="return confirm('Delete this income?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="text-center py-4">
+                <div style="font-size: 42px;">💵</div>
+                <p class="text-muted mt-3">No income records for this month.</p>
+                <a href="{{ url_for('income.add_income') }}" class="btn btn-success">Add Your First Income</a>
+            </div>
+        {% endif %}
     </div>
 
     <!-- Chart and Expenses -->
@@ -291,15 +395,12 @@
         <div class="col-lg-5">
             <div class="content-panel">
                 <h5 class="panel-heading">📊 Category Breakdown</h5>
-
                 {% if chart_labels %}
                     <canvas id="expenseChart"></canvas>
                 {% else %}
                     <div class="text-center py-5">
                         <div style="font-size: 42px;">📊</div>
-                        <p class="text-muted mt-3">
-                            No category data available.
-                        </p>
+                        <p class="text-muted mt-3">No category data available.</p>
                     </div>
                 {% endif %}
             </div>
@@ -313,56 +414,23 @@
                 <div class="table-responsive">
                     <table class="table expense-table align-middle">
                         <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Expense</th>
-                                <th>Category</th>
-                                <th>Amount</th>
-                                <th>Actions</th>
-                            </tr>
+                            <tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th><th>Actions</th></tr>
                         </thead>
-
                         <tbody>
                             {% for expense in expenses %}
                             <tr>
-                                <td>
-                                    {{ expense.date.strftime("%d %b %Y") }}
-                                </td>
-
+                                <td>{{ expense.date.strftime("%d %b %Y") }}</td>
                                 <td>
                                     <strong>{{ expense.title }}</strong>
-                                    {% if expense.description %}
-                                        <br>
-                                        <small class="text-muted">
-                                            {{ expense.description }}
-                                        </small>
-                                    {% endif %}
+                                    {% if expense.description %}<br><small class="text-muted">{{ expense.description }}</small>{% endif %}
                                 </td>
-
-                                <td>
-                                    <span class="category-label">
-                                        {{ expense.category }}
-                                    </span>
-                                </td>
-
-                                <td class="amount-text">
-                                    INR {{ "%.2f"|format(expense.amount) }}
-                                </td>
-
+                                <td><span class="category-label">{{ expense.category }}</span></td>
+                                <td class="amount-text">INR {{ "%.2f"|format(expense.amount) }}</td>
                                 <td>
                                     <div class="d-flex gap-1">
-                                        <a href="{{ url_for('expenses.edit_expense', expense_id=expense.id) }}"
-                                           class="btn btn-sm btn-outline-primary">
-                                            Edit
-                                        </a>
-
-                                        <form method="POST"
-                                              action="{{ url_for('expenses.delete_expense', expense_id=expense.id) }}"
-                                              onsubmit="return confirm('Delete this expense?');">
-                                            <button type="submit"
-                                                    class="btn btn-sm btn-outline-danger">
-                                                Delete
-                                            </button>
+                                        <a href="{{ url_for('expenses.edit_expense', expense_id=expense.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                        <form method="POST" action="{{ url_for('expenses.delete_expense', expense_id=expense.id) }}" onsubmit="return confirm('Delete this expense?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
                                         </form>
                                     </div>
                                 </td>
@@ -371,17 +439,11 @@
                         </tbody>
                     </table>
                 </div>
-
                 {% else %}
                     <div class="text-center py-5">
                         <div style="font-size: 42px;">📝</div>
-                        <p class="text-muted mt-3">
-                            No expenses found for this filter.
-                        </p>
-                        <a href="{{ url_for('expenses.add_expense') }}"
-                           class="btn btn-primary">
-                            Add Your First Expense
-                        </a>
+                        <p class="text-muted mt-3">No expenses found for this filter.</p>
+                        <a href="{{ url_for('expenses.add_expense') }}" class="btn btn-primary">Add Your First Expense</a>
                     </div>
                 {% endif %}
             </div>
@@ -389,7 +451,6 @@
 
     </div>
 
-    <!-- Footer -->
     <div class="dashboard-footer">
         © 2026 Personal Expense Tracker. Keep tracking, keep saving!
         <br>
