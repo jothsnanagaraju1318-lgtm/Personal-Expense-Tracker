@@ -1,0 +1,266 @@
+
+/* =================================
+   PERSONAL EXPENSE TRACKER
+   Modern Professional Theme
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7fc;
+    color: #1e293b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: linear-gradient(110deg, #111c3a, #1d4ed8) !important;
+    padding: 17px 0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+}
+
+.navbar-brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.navbar .btn {
+    border-radius: 8px;
+}
+
+/* PAGE CONTAINER */
+
+main.container {
+    max-width: 1350px;
+}
+
+/* DASHBOARD WELCOME */
+
+.welcome-panel {
+    box-shadow: 0 6px 22px rgba(37, 99, 235, 0.07);
+}
+
+.welcome-panel h2 {
+    color: #172554;
+}
+
+.welcome-panel .btn {
+    border-radius: 10px;
+}
+
+/* SUMMARY CARDS */
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.stat-label {
+    color: #64748b;
+}
+
+.stat-value {
+    color: #172554;
+}
+
+/* CONTENT PANELS */
+
+.content-panel,
+.filter-panel {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+}
+
+.panel-heading {
+    color: #172554;
+}
+
+/* FORMS */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #d7dfeb;
+    border-radius: 9px;
+    background-color: #ffffff;
+    color: #1e293b;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* BUTTONS */
+
+.btn {
+    font-weight: 600;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.btn-dark {
+    background: #172554;
+    border-color: #172554;
+}
+
+/* TABLE */
+
+.expense-table {
+    margin-bottom: 0;
+}
+
+.expense-table thead th {
+    background: #eff6ff;
+    color: #1e40af;
+    border-bottom: 2px solid #dbeafe;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.expense-table tbody td {
+    color: #334155;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.expense-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+/* CATEGORY */
+
+.category-label {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* CHART */
+
+#expenseChart {
+    width: 100% !important;
+    max-height: 340px;
+}
+
+/* FOOTER */
+
+.dashboard-footer {
+    line-height: 2;
+}
+
+/* AUTHENTICATION */
+
+.auth-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 17px;
+    border: 1px solid #e5eaf2;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+.auth-card h2 {
+    color: #172554;
+    font-weight: 800;
+}
+
+/* ADD / EDIT FORMS */
+
+.form-container {
+    max-width: 700px;
+    margin: 25px auto;
+}
+
+.form-container .card {
+    border-radius: 17px;
+}
+
+/* ALERTS */
+
+.alert {
+    border-radius: 10px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .welcome-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .welcome-panel .btn {
+        width: 100%;
+    }
+
+    .stat-value {
+        font-size: 23px;
+    }
+
+    .content-panel {
+        padding: 17px !important;
+    }
+
+    .expense-table tbody td {
+        padding: 12px 9px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .form-container {
+        margin: 10px auto;
+    }
+
+    main.container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}

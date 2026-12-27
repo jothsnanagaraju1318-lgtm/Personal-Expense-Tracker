@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Expense | Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="card shadow-sm border-0 p-4">
+        <h2 class="fw-bold mb-2">Edit Expense</h2>
+        <p class="text-muted mb-4">Update your expense details.</p>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Expense Title</label>
+                <input type="text" name="title" class="form-control"
+                       value="{{ expense.title }}" maxlength="120" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Amount (₹)</label>
+                <input type="number" name="amount" class="form-control"
+                       value="{{ expense.amount }}" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select name="category" class="form-select" required>
+                    {% for item in ["Food", "Travel", "Bills", "Entertainment", "Shopping", "Health", "Education", "Other"] %}
+                        <option value="{{ item }}"
+                            {% if expense.category == item %}selected{% endif %}>
+                            {{ item }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                <input type="date" name="date" class="form-control"
+                       value="{{ expense.date.isoformat() }}" required>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control"
+                          rows="3">{{ expense.description or '' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Update Expense</button>
+            <a href="{{ url_for('dashboard.index') }}"
+               class="btn btn-outline-secondary ms-2">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
